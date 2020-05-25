@@ -1,4 +1,3 @@
-# Elasticsearch 安装和配置  
 ## Head 
 > Head 配置
 在 config/elasticsearch.yml 中添加配置解决跨域问题
