@@ -1,5 +1,5 @@
 ## 分词器操作
-> 简单分词
+> 最少切分
 ```
 GET _analyze
 {
@@ -7,7 +7,7 @@ GET _analyze
   "text": "驱蚊花露水"
 }
 ```
-> 最大分词
+> 最细粒度划分
 ```
 GET _analyze
 {
@@ -19,24 +19,49 @@ GET _analyze
 ## 基本增删改查操作 
 > PUT 新增一个索引或文档
 ```
-PUT /test1/article/1
+PUT test
+{
+  "mappings": {
+    "properties": {
+      "name": {
+        "type": "text"
+      },
+      "author": {
+        "type": "text"
+      },
+      "year": {
+        "type": "long"
+      },
+      "tag": {
+        "type": "keyword"
+      }
+    }
+  }
+}
+```
+```
+PUT test/_doc/1
 {
   "name": "未来天王",
-  "author": "陈词滥调"
+  "author": "陈词滥调",
+  "year": 2020,
+  "tag": "穿越"
 }
 ```
 > GET 查询一个文档
 ```
-GET test1/article/1
-GET test1/article/_search?q=author:陈词滥调
+GET test/_doc/1
+```
+```
+GET test/_doc/_search?q=author:陈词滥调
 ```
 > POST 修改一个文档部分值
 ```
-POST test1/article/1/_update
+POST test/_doc/1/_update
 {
   "doc": {
     "name": [
-      "回到过去编程猫",
+      "回到过去变成猫",
       "未来天王"
     ]
   }
@@ -44,13 +69,13 @@ POST test1/article/1/_update
 ```
 > DELETE 删除一个文档
 ```
-DELETE test1/article/1
+DELETE test/_doc/1
 ```
 &nbsp; 
 ## 高级查询
 > match 字段匹配查询
 ```
-GET test1/article/_search
+GET test/_doc/_search
 {
   "query": {
     "match": {
@@ -61,14 +86,14 @@ GET test1/article/_search
 ```
 > _source 返回指定字段结果
 ```
-GET test1/article/_search
+GET test/_doc/_search
 {
   "_source": "name"
 }
 ```
 > sort 排序
 ```
-GET test1/article/_search
+GET test/_doc/_search
 {
   "sort": [
     {
@@ -81,7 +106,7 @@ GET test1/article/_search
 ```
 > from 分页 from（启始值）size（大小）
 ```
-GET test1/article/_search
+GET test/_doc/_search
 {
   "from": 1,
   "size": 2
@@ -89,7 +114,7 @@ GET test1/article/_search
 ```
 > bool 多条件判断查询 bool(where)  must(and)  should(or)  must_not(not) filter(between) 
 ```
-GET test1/article/_search
+GET test/_doc/_search
 {
   "query": {
     "bool": {
@@ -110,7 +135,7 @@ GET test1/article/_search
 }
 ``` 
 ```
-GET test1/article/_search
+GET test/_doc/_search
 {
   "query": {
     "bool": {
@@ -122,7 +147,7 @@ GET test1/article/_search
         },
         {
           "match": {
-            "year": "2018"
+            "year": "2010"
           }
         }
       ]
@@ -131,7 +156,7 @@ GET test1/article/_search
 }
 ```
 ```
-GET test1/article/_search
+GET test/_doc/_search
 {
   "query": {
     "bool": {
@@ -147,7 +172,7 @@ GET test1/article/_search
 }
 ```
 ```
-GET test1/article/_search
+GET test/_doc/_search
 {
   "query": {
     "bool": {
@@ -162,7 +187,7 @@ GET test1/article/_search
         {
           "range": {
             "year": {
-              "gt": 2008,
+              "gt": 2002,
               "lt": 2019
             }
           }
@@ -172,9 +197,22 @@ GET test1/article/_search
   }
 }
 ```
-> 模糊查询（match） 多个条件用空格分开 只要满足其中一个条件就可以查出 按权重排序
+&nbsp; 
+## 模糊查询和精确查询
+> keyword 是不能被分词器分割，必须完全匹配，否则查不到
 ```
-GET test1/article/_search
+GET test/_doc/_search
+{
+  "query": {
+    "match": {
+      "tag": "玄幻"
+    }
+  }
+}
+```
+> text 可以被分割，可模糊查询，多个条件用空格分开，只要满足其中一个条件就可以查出，按权重排序
+```
+GET test/_doc/_search
 {
   "query": {
     "match": {
@@ -183,4 +221,49 @@ GET test1/article/_search
   }
 }
 ```
-> 精确查询（term）根据倒排索引精确查询，match 则使用分词器解析文档后查询
+> term 精确查询，只能根据最小分词单元匹配（text中的单字节或者keyword）
+```
+GET test/_doc/_search
+{
+  "query": {
+    "term": {
+      "name": "猫"
+    }
+  }
+}
+```
+&nbsp; 
+## 高亮查询
+> highlight 返回结果自动给关键字添加<html>标签
+```
+GET test/_doc/_search
+{
+  "query": {
+    "match": {
+      "author": "词滥"
+    }
+  },
+  "highlight": {
+    "fields": {
+      "author": {}
+    }
+  }
+}
+```
+```
+GET test/_doc/_search
+{
+  "query": {
+    "match": {
+      "author": "词滥"
+    }
+  },
+  "highlight": {
+    "pre_tags": "<a>",
+    "post_tags": "</a>",
+    "fields": {
+      "author": {}
+    }
+  }
+}
+```
