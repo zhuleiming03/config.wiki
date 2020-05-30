@@ -2,7 +2,7 @@
 #### 查看用户组
 > cat /etc/group
 
-组名:口令:组标识号:组内用户列表  
+组名 : 口令 : 组标识号 : 组内用户列表  
 > test : x : 1001 : 
 
 "组名"是用户组的名称，由字母或数字构成。与/etc/passwd中的登录名一样，组名不应重复。  
@@ -22,15 +22,24 @@ groupdel 用户组
 groupmod 用户组 （修改组标识号）
 > groupmod -g 1002 test
    
+&nbsp;
 ### 用户操作
 #### 查看用户
 > cat /etc/passwd
+
+用户名 : 口令 :  : 组标识号 : 主目录 :
 #### 新增用户
 新增用户及对应的组和主目录    
 useradd 用户名
 > useradd sean
+
+* -d 指定主目录
+> useradd sean -d /home/123
   
-新增用户属于指定组并新增默认主目录   
+* -m 指定主目录，不存在则创建
+> useradd sean -d /hmoe/234 -m
+
+* -g 指定用户组  
 useradd -g 用户组 用户名  
 > useradd -g users sean
 #### 删除用户
@@ -47,6 +56,14 @@ passwd 选项 用户名
 > passwd -l sean
 * -u 口令解锁。
 > passwd -u sean
+#### 切换用户
+su 用户名
+> su zlm
+
+退出切换
+> exit
+
+&nbsp;
 ### 权限修改
 #### chown 更改文件属主
 chown-R [属主名] [文件名]
@@ -59,3 +76,8 @@ chmod -R [文件或目录]
 > chmod 777 filename
 #### 文件权限
 owner/group/others read(4)/write(2)/execute(1)
+
+&nbsp;
+### 修改主机名
+hostname [主机名]
+> hostname sean
