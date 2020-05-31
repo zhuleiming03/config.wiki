@@ -18,6 +18,7 @@
 [安装操作](#安装操作)   
 * [环境变量配置](#环境变量配置)
 * [rpm](#rpm)
+* [tar](#tar)
 * [yum](#yum)
 
 
@@ -192,6 +193,17 @@ export CLASSPATH
 
 卸载
 > rpm -e --nodeps jdk1.8-1.8.0_251-fcs.x86_64
+
+### tar
+tar -zxvf .gz 解压文件
+> tar -zxvf apache-tomcat-8.5.55.tar.gz
+
+进入解压文件的 Bin 目录后可以直接操作
+启动
+> ./startup.sh
+
+停止
+> ./shutdown.sh
 
 ### yum
 
