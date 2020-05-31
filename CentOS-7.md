@@ -206,4 +206,6 @@ tar -zxvf .gz 解压文件
 > ./shutdown.sh
 
 ### yum
-
+yum -y install 安装命令    
+-y  所有的提示都为 y
+> yum -y install gcc
