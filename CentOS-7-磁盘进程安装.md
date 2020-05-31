@@ -26,8 +26,12 @@ pstree 查看进程关系
 * -u 显示用户组
 > pstree -pu
 
-终止进程 kill
-> kill -9
+终止进程 kill -9 [PID]
+> kill -9 86878
 
 &nbsp;
 ### 环境安装
+#### rpm
+ 
+#### 解压缩
+#### yum
