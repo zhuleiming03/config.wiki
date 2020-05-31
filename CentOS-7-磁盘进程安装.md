@@ -32,6 +32,28 @@ pstree 查看进程关系
 &nbsp;
 ### 环境安装
 #### rpm
- 
+安装
+> rpm -ivh jdk-8u251-linux-x64.rpm
+
+检查 jdk 是否存在
+> rpm -qa|grep jdk
+
+卸载
+> rpm -e --nodeps jdk1.8-1.8.0_251-fcs.x86_64
+
+配置环境变量
+> vim /etc/profile 
+
+新增
+> JAVA_HOME=/usr/java/jdk1.8.0_251-amd64   
+export JAVA_HOME   
+PATH=$JAVA_HOME/bin:$PATH   
+export PATH   
+CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/jre/lib/tools.jar   
+export CLASSPATH
+
+刷新配置
+> source /etc/profile
+
 #### 解压缩
 #### yum
