@@ -23,12 +23,7 @@
 
 
 添加
-> [
- {rabbitmq_web_stomp,
-  [
-	{tcp_config, [{port, 5672}]}
-  ]}
-].
+> [{rabbit,[{tcp_listeners,[{"0.0.0.0",5672}]}]},{rabbitmq_management,[{listener,[{port,15672},{ip,"0.0.0.0"},{ssl,false}]}]}].
 
 临时启动 rabbitmq
 > /usr/lib/rabbitmq/bin/rabbitmq-server start
