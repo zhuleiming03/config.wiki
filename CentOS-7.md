@@ -290,7 +290,7 @@ chown-R [属主名] [文件名]
 chgrp -R [属组名] [文件名]
 > chgrp -R users filename
 #### chmod 更改文件权限
-chmod -R [文件或目录] 
+chmod 权限值 [文件或目录] 
 > chmod 777 filename
 #### 文件权限
 owner/group/others read(4)/write(2)/execute(1)
